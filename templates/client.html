@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">{{ c }}</h1>
+<p>{{ c.telephone }} {{ c.email }}<br>Pièce : {{ c.numero_piece }}<br>{{ c.adresse }}</p>
+<h2 class="h5">Historique</h2>
+<ul>{% for r in reservations %}<li><a href="{% url 'detail' r.pk %}">{{ r.date_arrivee }} au {{ r.date_depart }}, {{ r.chambre }}</a> ({{ r.get_statut_display }})</li>{% empty %}<li>Aucune réservation.</li>{% endfor %}</ul>
+{% endblock %}

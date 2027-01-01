@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">Connexion</h1>
+<form method="post" style="max-width:24rem">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Se connecter</button></form>
+{% endblock %}

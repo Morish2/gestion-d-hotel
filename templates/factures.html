@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">Factures</h1>
+<ul>{% for f in factures %}<li><a href="{% url 'facture' f.pk %}">{{ f.numero }}</a>, {{ f.reservation.client }}, {{ f.montant_total }} FCFA, {{ f.date_emission|date:"d/m/Y" }}</li>{% empty %}<li>Aucune facture : elles sont créées au check-out.</li>{% endfor %}</ul>
+{% endblock %}

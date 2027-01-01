@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">Mes réservations</h1>
+{% for r in reservations %}<div class="border-bottom py-3">Chambre {{ r.chambre.numero }}, du {{ r.date_arrivee }} au {{ r.date_depart }} ({{ r.get_statut_display }}). Total : {{ r.total }} FCFA, payé : {{ r.paye }} FCFA.</div>
+{% empty %}<p>Aucune réservation. <a href="{% url 'reserver' %}">Réserver une chambre</a></p>{% endfor %}
+{% endblock %}

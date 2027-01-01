@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">Facture {{ f.numero }}</h1>
+<p><b>{{ hotel.nom }}</b><br>{{ hotel.adresse }} {{ hotel.telephone }}</p>
+<p>Client : {{ f.reservation.client }}<br>Date : {{ f.date_emission|date:"d/m/Y" }}</p>
+{% with r=f.reservation %}<table class="table"><tr><td>{{ r.chambre }} : {{ r.nuits }} nuit(s) × {{ r.prix_nuit }} FCFA</td></tr>{% for c in r.consommation_set.all %}<tr><td>{{ c.service }} : {{ c.quantite }} × {{ c.prix_unitaire }} FCFA</td></tr>{% endfor %}</table>
+<p class="fs-5">Total : <b>{{ f.montant_total }} FCFA</b><br>Payé : {{ r.paye }} FCFA. Solde : {{ r.solde }} FCFA</p>
+<a class="d-print-none" href="{% url 'detail' r.pk %}">Paiement</a>{% endwith %}
+<button class="btn btn-primary d-print-none" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+{% endblock %}

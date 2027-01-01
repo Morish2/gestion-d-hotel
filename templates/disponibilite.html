@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">Chambres disponibles</h1>
+<form class="d-flex flex-wrap gap-2 mb-3"><label>Arrivée <input class="form-control" type="date" name="arrivee" value="{{ a|date:'Y-m-d' }}" required></label><label>Départ <input class="form-control" type="date" name="depart" value="{{ d|date:'Y-m-d' }}" required></label><button class="btn btn-primary align-self-end">Chercher</button></form>
+{% if chambres is not None %}<ul>{% for c in chambres %}<li>{{ c }}, {{ c.type.capacite }} pers., {{ c.type.prix_nuit }} FCFA <a href="{% url 'nouvelle' %}?chambre={{ c.pk }}&arrivee={{ a|date:'Y-m-d' }}&depart={{ d|date:'Y-m-d' }}">Réserver</a></li>{% empty %}<li>Aucune chambre libre sur ces dates.</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

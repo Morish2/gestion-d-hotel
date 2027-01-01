@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">Réserver une chambre</h1>
+<form class="d-flex flex-wrap gap-2 mb-3"><label>Arrivée <input class="form-control" type="date" name="arrivee" value="{{ a|date:'Y-m-d' }}" required></label><label>Départ <input class="form-control" type="date" name="depart" value="{{ d|date:'Y-m-d' }}" required></label><button class="btn btn-primary align-self-end">Voir les chambres</button></form>
+{% if valides %}{% for c in chambres %}
+<div class="border-bottom py-3"><b>{{ c.type }}, chambre {{ c.numero }}</b><br>{{ c.type.capacite }} personne(s) au maximum, {{ c.type.prix_nuit }} FCFA par nuit. {{ c.type.description }}
+{% if user.is_authenticated and not user.est_personnel %}<form method="post" class="d-flex gap-2 mt-2">{% csrf_token %}<input type="hidden" name="chambre" value="{{ c.pk }}"><input type="hidden" name="arrivee" value="{{ a|date:'Y-m-d' }}"><input type="hidden" name="depart" value="{{ d|date:'Y-m-d' }}"><input class="form-control w-auto" type="number" name="nb_personnes" min="1" max="{{ c.type.capacite }}" value="1" aria-label="Nombre de personnes"><button class="btn btn-success">Réserver</button></form>
+{% elif not user.is_authenticated %}<div><a href="{% url 'connexion' %}?next={{ request.get_full_path|urlencode }}">Se connecter pour réserver</a></div>{% endif %}</div>
+{% empty %}<p>Aucune chambre libre sur ces dates. Essayez d’autres dates.</p>{% endfor %}{% endif %}
+{% endblock %}

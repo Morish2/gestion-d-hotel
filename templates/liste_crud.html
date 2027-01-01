@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">{{ titre }}</h1>
+{% if recherche or choix %}<form class="d-flex flex-wrap gap-2 mb-3">
+{% if recherche %}<input class="form-control w-auto" name="q" value="{{ q }}" placeholder="Nom ou téléphone" aria-label="Recherche">{% endif %}
+{% for champ, label, options, valeur in choix %}<select class="form-select w-auto" name="{{ champ }}" aria-label="{{ label }}"><option value="">{{ label }} : tous</option>{% for v, l in options %}<option value="{{ v }}" {% if v == valeur %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>{% endfor %}
+<button class="btn btn-secondary">Filtrer</button></form>{% endif %}
+{% if modifiable %}<a class="btn btn-primary mb-3" href="nouveau/">Ajouter</a>{% endif %}
+<div class="table-responsive"><table class="table"><tr>{% for e in entetes %}<th>{{ e }}</th>{% endfor %}<th>Actions</th></tr>
+{% for o, cellules in lignes %}<tr>{% for c in cellules %}<td>{{ c }}</td>{% endfor %}<td class="d-flex gap-2">
+{% if fiche %}<a href="{{ o.pk }}/">Fiche</a>{% endif %}
+{% if modifiable %}<a href="{{ o.pk }}/modifier/">Modifier</a><a class="text-danger" href="{{ o.pk }}/supprimer/">Supprimer</a>{% endif %}
+{% if chambres and o.etat == "nettoyage" %}<form method="post" action="{% url 'nettoyee' o.pk %}">{% csrf_token %}<button class="btn btn-sm btn-success">Disponible</button></form>{% endif %}
+</td></tr>{% empty %}<tr><td colspan="9">Aucun élément.</td></tr>{% endfor %}</table></div>
+{% endblock %}

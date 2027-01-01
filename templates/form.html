@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">{{ titre }}</h1>
+<form method="post" style="max-width:32rem">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">{{ bouton }}</button></form>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">Réservations</h1>
+<a class="btn btn-primary mb-3" href="{% url 'nouvelle' %}">Nouvelle réservation</a>
+<div class="table-responsive"><table class="table">
+<tr><th>Client</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Statut</th></tr>
+{% for r in reservations %}<tr><td><a href="{% url 'detail' r.pk %}">{{ r.client }}</a></td><td>{{ r.chambre.numero }}</td><td>{{ r.date_arrivee }}</td><td>{{ r.date_depart }}</td><td>{{ r.get_statut_display }}</td></tr>
+{% empty %}<tr><td colspan="5">Aucune réservation. Créez la première.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

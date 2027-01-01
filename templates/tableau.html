@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block contenu %}
+<h1 class="h3">Aujourd’hui</h1>
+<p class="fs-5">Chambres libres : <b>{{ libres }}</b>. Occupées : <b>{{ occupees }}</b>. Revenus du mois : <b>{{ revenus }} FCFA</b>.</p>
+<h2 class="h5">Arrivées</h2>
+<ul>{% for r in arrivees %}<li><a href="{% url 'detail' r.pk %}">{{ r.client }}, {{ r.chambre }}</a></li>{% empty %}<li>Aucune arrivée prévue.</li>{% endfor %}</ul>
+<h2 class="h5">Départs</h2>
+<ul>{% for r in departs %}<li><a href="{% url 'detail' r.pk %}">{{ r.client }}, {{ r.chambre }}</a></li>{% empty %}<li>Aucun départ prévu.</li>{% endfor %}</ul>
+<h2 class="h5">À nettoyer</h2>
+{% for c in nettoyage %}<form method="post" action="{% url 'nettoyee' c.pk %}" class="mb-2">{% csrf_token %}{{ c }} <button class="btn btn-sm btn-success">Marquer disponible</button></form>{% empty %}<p>Aucune chambre à nettoyer.</p>{% endfor %}
+{% endblock %}
