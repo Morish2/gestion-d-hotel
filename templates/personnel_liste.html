@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block titre %}Personnel{% endblock %}
+{% block contenu %}
+<h1>Personnel</h1>
+<a class="btn btn-primary mb-3" href="{% url 'personnel_creer' %}">Nouvel utilisateur</a>
+<table class="table table-striped">
+  <thead><tr><th>Utilisateur</th><th>Nom</th><th>Email</th><th>Rôle</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.username }}</td>
+      <td>{{ u.get_full_name }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.profil.get_role_display }}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'personnel_modifier' u.pk %}">Modifier</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'personnel_supprimer' u.pk %}">Supprimer</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">Aucun utilisateur.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

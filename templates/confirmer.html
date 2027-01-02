@@ -1,4 +1,11 @@
-{% extends "base.html" %}{% block contenu %}
-<h1 class="h3">Supprimer « {{ objet }} » ?</h1>
-<form method="post">{% csrf_token %}<button class="btn btn-danger">Supprimer</button> <a href="../../">Annuler</a></form>
+{% extends 'base.html' %}
+{% block titre %}Confirmation{% endblock %}
+{% block contenu %}
+<h1>Confirmer la suppression</h1>
+<p>Supprimer « {{ objet }} » ?</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Supprimer</button>
+  <a class="btn btn-outline-secondary" href="{% url retour %}">Annuler</a>
+</form>
 {% endblock %}

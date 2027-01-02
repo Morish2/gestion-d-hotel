@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block titre %}Historique — {{ client }}{% endblock %}
+{% block contenu %}
+<h1>Historique de {{ client }}</h1>
+<p>Téléphone : {{ client.telephone }} — Email : {{ client.email }}</p>
+<table class="table table-striped">
+  <thead><tr><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Nuits</th><th>Montant</th><th>Statut</th></tr></thead>
+  <tbody>
+  {% for r in sejours %}
+    <tr>
+      <td>{{ r.chambre }}</td>
+      <td>{{ r.date_arrivee }}</td>
+      <td>{{ r.date_depart }}</td>
+      <td>{{ r.nuits }}</td>
+      <td>{{ r.montant }} FCFA</td>
+      <td>{{ r.get_statut_display }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">Aucun séjour.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<a class="btn btn-outline-secondary" href="{% url 'clients_liste' %}">Retour</a>
+{% endblock %}

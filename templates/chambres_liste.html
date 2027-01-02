@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block titre %}Chambres{% endblock %}
+{% block contenu %}
+<h1>Chambres</h1>
+<div class="d-flex gap-2 mb-3">
+  <a class="btn btn-primary" href="{% url 'chambre_creer' %}">Nouvelle chambre</a>
+  <a class="btn btn-outline-secondary" href="{% url 'plan_hotel' %}">Plan de l'hôtel</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-auto">
+    <select name="statut" class="form-select">
+      <option value="">Tous statuts</option>
+      {% for v,l in statuts %}<option value="{{ v }}" {% if v == statut %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <select name="type" class="form-select">
+      <option value="">Tous types</option>
+      {% for v,l in types %}<option value="{{ v }}" {% if v == type %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Filtrer</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>Numéro</th><th>Type</th><th>Capacité</th><th>Prix/nuit</th><th>Étage</th><th>Statut</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for c in chambres %}
+    <tr>
+      <td>{{ c.numero }}</td>
+      <td>{{ c.get_type_display }}</td>
+      <td>{{ c.capacite }}</td>
+      <td>{{ c.prix_nuit }} FCFA</td>
+      <td>{{ c.etage }}</td>
+      <td>{{ c.get_statut_display }}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'chambre_modifier' c.pk %}">Modifier</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'chambre_supprimer' c.pk %}">Supprimer</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">Aucune chambre.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block titre %}Plan de l'hôtel{% endblock %}
+{% block contenu %}
+<h1>Plan de l'hôtel</h1>
+{% for etage, chambres in etages %}
+  <h3>Étage {{ etage }}</h3>
+  <div class="row mb-4">
+    {% for c in chambres %}
+      <div class="col-md-2 mb-2">
+        <div class="card p-2 text-center {% if c.statut == 'libre' %}border-success{% elif c.statut == 'occupee' %}border-danger{% else %}border-warning{% endif %}">
+          <strong>{{ c.numero }}</strong>
+          <small>{{ c.get_type_display }}</small>
+          <small>{{ c.get_statut_display }}</small>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% empty %}
+  <p>Aucune chambre enregistrée.</p>
+{% endfor %}
+{% endblock %}
